@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Sweet Cake Shop - Online Bakery</title>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .cake-emoji-chocolate { animation: float 3s ease-in-out infinite; }
+        .cake-emoji-vanilla { animation: float 3s ease-in-out infinite 0.2s; }
+        .cake-emoji-strawberry { animation: float 3s ease-in-out infinite 0.4s; }
+        .cake-emoji-velvet { animation: float 3s ease-in-out infinite 0.6s; }
+        .cake-emoji-forest { animation: float 3s ease-in-out infinite 0.8s; }
+        .cake-emoji-carrot { animation: float 3s ease-in-out infinite 1s; }
+        .cake-emoji-cheese { animation: float 3s ease-in-out infinite 1.2s; }
+        .cake-emoji-cup { animation: float 3s ease-in-out infinite 1.4s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .products-container {
+            animation: slideDown 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">🍰 SWEET CAKE SHOP 🎂</div>
+            <div class="nav-links">
+                <% if (user) { %>
+                    <span class="user-greeting">👤 Welcome, <%= user.name %>!</span>
+                    <a href="/cart" class="cart-link">🛒 Cart (<span id="cartCount">0</span>)</a>
+                    <a href="/auth/logout" class="btn-logout">🚪 Logout</a>
+                <% } else { %>
+                    <a href="/auth/login" class="btn-auth">🔐 Login</a>
+                    <a href="/auth/signup" class="btn-auth">✨ Sign Up</a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>🎉 Welcome to Our Cake Shop! 🎉</h1>
+        <p>Delicious, freshly baked cakes & pastries delivered to your door</p>
+    </div>
+
+    <div class="container">
+        <% if (!user) { %>
+            <div class="login-prompt">
+                <p>🔓 Please <a href="/auth/login">login</a> or <a href="/auth/signup">sign up</a> to start shopping!</p>
+            </div>
+        <% } %>
+
+        <div class="products-container">
+            <h2>🍰 Our Delicious Cakes 🍰</h2>
+            <div id="productsList" class="products-grid">
+                <!-- Products will be loaded here by JavaScript -->
+                <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                    <p style="font-size: 1.3rem; color: #7f8c8d;">⏳ Loading delicious cakes...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>🍰 &copy; 2024 Sweet Cake Shop. All cakes baked with love. 🍰</p>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>

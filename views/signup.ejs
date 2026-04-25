@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Sweet Cake Shop</title>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .auth-container {
+            background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+            padding: 3rem 0;
+        }
+
+        .auth-box::before {
+            content: '🎂';
+            display: block;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">🍰 SWEET CAKE SHOP 🎂</div>
+            <div class="nav-links">
+                <a href="/" class="btn-home">🏠 Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h2>✨ Create Your Account ✨</h2>
+            
+            <% if (error) { %>
+                <div class="error-message">❌ <%= error %></div>
+            <% } %>
+
+            <form method="POST" action="/auth/signup" class="auth-form">
+                <div class="form-group">
+                    <label for="name">👤 Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name" autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">📧 Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email" autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">🔐 Password</label>
+                    <input type="password" id="password" name="password" required placeholder="At least 6 characters" autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">🔒 Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password" autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="btn-primary">✨ Create Account ✨</button>
+            </form>
+
+            <p class="auth-link">Already have an account? <a href="/auth/login">Login here 🔓</a></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>🍰 &copy; 2024 Sweet Cake Shop. All cakes baked with love. 🍰</p>
+    </footer>
+</body>
+</html>
